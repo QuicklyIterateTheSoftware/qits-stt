@@ -86,7 +86,7 @@
              qits:desk-admin. This repo did not depend on qits-arch-rules before. -->
         <qits.arch-rules.version>2026.1130.202517</qits.arch-rules.version>
         <!-- The v7 id generator (qits-2910): Ids.newId() mints a time-ordered UUID. -->
-        <qits.id-core.version>2026.1130.202517</qits.id-core.version>
+        <qits.id-core.version>2026.1130.221817</qits.id-core.version>
         <!-- pact-jvm's JUnit 5 provider, for contracts/ConsumerPactVerificationTest: the version every
              provider on the estate verifies with, so a consumer's pact is read the same way. -->
         <pact.version>4.7.5</pact.version>
