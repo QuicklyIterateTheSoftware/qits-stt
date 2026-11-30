@@ -44,6 +44,10 @@ In the monorepo *both* halves lived under `eu.wohlben.qits.domain.speech` — th
 `domain.`/`.speech` segments are gone; `stt` is the context name everywhere, matching the repo and
 the `/stt` path segment the platform edge routes on.
 
+New ids are UUIDv7: mint them with `eu.wohlben.qits.id.Ids.newId()`; a SQL backfill that mints ids
+uses `uuidv7()`. `UUID.randomUUID()` only for secrets, nonces or kept prefixes, under `@RandomUuid`
+(qits-2910).
+
 ## The host-side python is the design, not a bug
 
 `SpeechWorker.ensureProcess()` shells a host `venv/bin/python`, and `TranscriptionService`

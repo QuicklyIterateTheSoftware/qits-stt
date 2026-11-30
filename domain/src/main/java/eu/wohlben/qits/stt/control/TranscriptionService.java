@@ -1,5 +1,6 @@
 package eu.wohlben.qits.stt.control;
 
+import eu.wohlben.qits.id.Ids;
 import eu.wohlben.qits.stt.error.BadRequestException;
 import eu.wohlben.qits.stt.error.InternalServerErrorException;
 import io.quarkus.runtime.StartupEvent;
@@ -15,7 +16,6 @@ import java.nio.file.StandardCopyOption;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
 
@@ -83,7 +83,7 @@ public class TranscriptionService {
     }
     ensureReady();
 
-    Path tmp = home().resolve("tmp").resolve(UUID.randomUUID() + ".wav");
+    Path tmp = home().resolve("tmp").resolve(Ids.newId() + ".wav");
     try {
       Files.createDirectories(tmp.getParent());
       Files.write(tmp, wav);
