@@ -31,6 +31,11 @@ renamed_from: qits-speech
 # keeps the probe correct through the rename.
 health_path: /stt/q/health/ready
 
+# THE MEMORY CEILING (qits-2986). The swarm service's --limit-memory; the native image sizes
+# its maximum heap at 80% of it, so it bounds heap and RSS together. Sized from the old
+# generation the service held on 2026-12-02; raise it if the service restarts on OOM.
+memory: 160m
+
 # The speech API still has no browser surface of its own, so it still has no navigation entry. But
 # it is no longer reached only by the edge's cross-host path routing — that is being removed. It now
 # has its own host, stt.<domain>, and the workspaces and projects SPAs call it cross-origin there;
